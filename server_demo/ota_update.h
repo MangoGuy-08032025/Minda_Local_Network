@@ -1,8 +1,8 @@
 #include <HTTPUpdate.h>
 #include "server_version.h"   // file sinh tự động từ script
 #include <Update.h>
-const char* firmware_url = "https://raw.githubusercontent.com/MangoGuy-08032025/CKA_IOT_OTA_0/main/SEOV_SLave_UART_2_OTA.ino.bin";       
-const char* version_url  = "https://raw.githubusercontent.com/MangoGuy-08032025/CKA_IOT_OTA_0/main/version.txt";
+const char* firmware_url = "https://raw.githubusercontent.com/MangoGuy-08032025/Minda_Local_Network/main/server_demo/server_demo.ino.bin";       
+const char* version_url  = "https://raw.githubusercontent.com/MangoGuy-08032025/Minda_Local_Network/main/server_demo/server_version.h";
 String ota_result = "Nothing";
 bool startOTAUpdate(WiFiClient* client, int contentLength);
 void downloadAndApplyFirmware();

@@ -55,7 +55,7 @@ void handleUpdate() {
       int id = doc["id"];
       int value = doc["value"];
       if (id >= 1 && id <= 40) {
-        statusCell[id-1] = value;
+        statusCell[id] = value;
         Serial.printf("Update: ID=%d, Value=%d\n", id, value);
       }
     }
@@ -68,14 +68,24 @@ void updateLCD() {
   lcd.setCursor(0, 0);
   lcd.print(local_IP);
   lcd.print(":5000");
-
   lcd.setCursor(0, 1);
+  lcd.print("Line:");
+  for (int i = 1; i < 20; i++) 
+  {
+    if(statusCell[i] == 1)
+    {
+      lcd.print(i);
+      lcd.print(" ");
+    }
+  }
+  lcd.print("             ");
+  lcd.setCursor(0, 2);
   for (int i = 1; i <= 10; i++) 
   {
     lcd.print(statusCell[i]);
     if (i < 10) lcd.print("-");
   }
-  lcd.setCursor(0, 2);
+  lcd.setCursor(0, 3);
   for (int i = 11; i <= 20; i++) 
   {
     lcd.print(statusCell[i]);
@@ -117,9 +127,9 @@ String readFromEEPROM() {
 }
 
 void parseSerialConfig(String input) {
-  if (input.startsWith("START") && input.endsWith("END")) {
-    // bỏ START và END
-    input.remove(0, 5); // bỏ START
+  if (input.startsWith("SERVER") && input.endsWith("END")) {
+    // bỏ SERVER và END
+    input.remove(0, 6); // bỏ SERVER
     input.remove(input.length()-3); // bỏ END
 
     // bỏ ký tự phân cách đầu tiên "-*-"
@@ -170,7 +180,11 @@ void setup() {
   // Đọc cấu hình đã lưu
   String saved = readFromEEPROM();
   if (saved.length() > 0) {
-    parseSerialConfig("START" + saved + "END");
+    parseSerialConfig("SERVER" + saved + "END");
+  }
+  else
+  {
+    parseSerialConfig(SETTING_DEFAULT);
   }
 
   // Kiểm tra nút IT
