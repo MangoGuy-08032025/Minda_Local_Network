@@ -3,9 +3,11 @@
 #include <ArduinoJson.h>
 #include <LiquidCrystal.h>
 #include <EEPROM.h>
-
+#include <ota_update.h>
 #define EEPROM_SIZE 512
-
+#define X0 25
+#define Y0 17
+#define Y1 16
 String wifiWork, passWork, wifiOTA, passOTA, ipServer;
 
 const char* ssid = "Linh Anh";
@@ -159,7 +161,7 @@ void setup() {
   Serial.begin(115200);
   lcd.begin(20, 4);
   lcd.clear();
-
+  pinMode(X0, INPUT);
   pinMode(pinControl, OUTPUT);
   digitalWrite(pinControl, LOW);
 
@@ -170,6 +172,31 @@ void setup() {
   if (saved.length() > 0) {
     parseSerialConfig("START" + saved + "END");
   }
+
+  // Kiểm tra nút IT
+  if (digitalRead(X0) == LOW) 
+  {
+    lcd.setCursor(0,0);
+    WiFi.begin(wifiOTA, passOTA);
+    lcd.clear();
+    while (WiFi.status() != WL_CONNECTED) 
+    {
+      lcd.setCursor(0, 0);
+      lcd.print("Wifi:"+ String(wifiOTA));
+      lcd.setCursor(0, 1);
+      lcd.print("Pass:"+ String(passOTA));
+    }
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("Updating code...");
+    String OTA_update_result = "Nothing";
+    OTA_update_result = checkAndUpdateFirmware();  // gọi hàm OTA
+    lcd.clear();
+    lcd.setCursor(0, 2);
+    lcd.print(OTA_update_result);
+    delay(5000);
+  }
+
 
   if (!WiFi.config(local_IP, gateway, subnet)) {
     Serial.println("⚠️ Failed to configure static IP");
