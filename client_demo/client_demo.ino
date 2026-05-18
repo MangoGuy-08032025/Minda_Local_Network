@@ -2,19 +2,9 @@
 #include <HTTPClient.h>
 #include <ArduinoJson.h>
 #include <EEPROM.h>
-
+#include <ota_update.h>
 #define EEPROM_SIZE 512
-
-// 🟢 Giá trị mặc định
-#define DEFAULT_WIFI_WORK   "Linh Anh"
-#define DEFAULT_PASS_WORK   "08052026"
-#define DEFAULT_WIFI_OTA    "OTA_WIFI"
-#define DEFAULT_PASS_OTA    "OTA_PASS"
-#define DEFAULT_CLIENT_ID   10
-#define DEFAULT_SERVER_PE   "http://192.168.1.254:5000/update"
-#define DEFAULT_SERVER_QC   "http://192.168.1.253:5000/update"
-#define DEFAULT_SERVER_STORE "http://192.168.1.252:5000/update"
-
+#define LED_PIN 13
 // Biến cấu hình
 String wifiWork, passWork, wifiOTA, passOTA;
 int clientID;
@@ -136,7 +126,7 @@ void setup() {
   pinMode(pinPE, INPUT_PULLUP);
   pinMode(pinQC, INPUT_PULLUP);
   pinMode(pinSTORE, INPUT_PULLUP);
-
+  pinMode(LED_PIN, OUTPUT);
   // Đọc cấu hình từ EEPROM
   String saved = readFromEEPROM();
   if (saved.length() == 0) {
@@ -155,11 +145,36 @@ void setup() {
     parseSerialConfig("START-*-" + saved + "-*-END");
   }
 
+  // Kiểm tra nút IT
+  if ((digitalRead(pinPE) == LOW) && (digitalRead(pinQC) == LOW) && (digitalRead(pinSTORE) == LOW) )
+  {
+    Serial.print("Đang kết nối wifi:");
+    Serial.print(wifiOTA);
+    Serial.print(":");
+    Serial.println(passOTA);
+    WiFi.begin(wifiOTA, passOTA);
+    while (WiFi.status() != WL_CONNECTED) 
+    {
+      digitalWrite(LED_PIN, HIGH);
+      delay(500);
+      digitalWrite(LED_PIN,LOW);
+      delay(500);
+      Serial.print(".");
+    }
+    digitalWrite(LED_PIN, HIGH);
+    checkAndUpdateFirmware();  // gọi hàm OTA
+    digitalWrite(LED_PIN, LOW);
+  }
+
+
   // Kết nối WiFi làm việc
   WiFi.begin(wifiWork.c_str(), passWork.c_str());
   while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
     Serial.print(".");
+    digitalWrite(LED_PIN, HIGH);
+    delay(1000);
+    digitalWrite(LED_PIN,LOW);
+    delay(1000);
     if (Serial.available()) 
     {
     String input = Serial.readStringUntil('\n');
