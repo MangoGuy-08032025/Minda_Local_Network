@@ -207,6 +207,9 @@ void setup() {
     lcd.clear();
     lcd.setCursor(0, 0);
     lcd.print("Updating code...");
+    lcd.setCursor(0, 1);
+    lcd.print("Version:");
+    lcd.print(FW_VERSION);
     String OTA_update_result = "Nothing";
     OTA_update_result = checkAndUpdateFirmware();  // gọi hàm OTA
     lcd.clear();
@@ -221,9 +224,16 @@ void setup() {
   }
 
   WiFi.begin(ssid, password);
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.print(".");
+  lcd.clear();
+  lcd.setCursor(0,2);
+  lcd.print("Version:");
+  lcd.print(FW_VERSION);
+  while (WiFi.status() != WL_CONNECTED) 
+  {
+    lcd.setCursor(0, 0);
+    lcd.print("Wifi:"+ String(ssid));
+    lcd.setCursor(0, 1);
+    lcd.print("Pass:"+ String(password));
   }
   Serial.println("\nWiFi connected");
 
