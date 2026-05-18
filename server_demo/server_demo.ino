@@ -217,6 +217,19 @@ void setup() {
     lcd.print(OTA_update_result);
     delay(5000);
   }
+    // Tách IP ra khỏi chuỗi
+    int colonIndex = ipServer.indexOf(':');
+    String ipOnly = (colonIndex > 0) ? ipServer.substring(0, colonIndex) : ipServer;
+
+    // Chuyển String thành IPAddress
+    local_IP.fromString(ipOnly);
+    // Cấu hình IP tĩnh
+    if (!WiFi.config(local_IP, gateway, subnet)) {
+      Serial.println("⚠️ Failed to configure static IP");
+    } else {
+      Serial.print("✅ Static IP configured: ");
+      Serial.println(local_IP);
+    }
 
 
   if (!WiFi.config(local_IP, gateway, subnet)) {
