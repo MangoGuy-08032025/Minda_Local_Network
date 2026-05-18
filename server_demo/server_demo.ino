@@ -193,6 +193,9 @@ void setup() {
     lcd.setCursor(0,0);
     WiFi.begin(wifiOTA, passOTA);
     lcd.clear();
+    lcd.setCursor(0,2);
+    lcd.print("Version:");
+    lcd.print(FW_VERSION);
     while (WiFi.status() != WL_CONNECTED) 
     {
       lcd.setCursor(0, 0);
