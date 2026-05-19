@@ -243,7 +243,7 @@ void setup() {
     Serial.println("⚠️ Failed to configure static IP");
   }
 
-  WiFi.begin(ssid, password);
+  WiFi.begin(wifiWork, passWork);
   lcd.clear();
   lcd.setCursor(0,2);
   lcd.print("Version:");
@@ -251,9 +251,9 @@ void setup() {
   while (WiFi.status() != WL_CONNECTED) 
   {
     lcd.setCursor(0, 0);
-    lcd.print("Wifi:"+ String(ssid));
+    lcd.print("Wifi:"+ String(wifiWork));
     lcd.setCursor(0, 1);
-    lcd.print("Pass:"+ String(password));
+    lcd.print("Pass:"+ String(passWork));
   }
   delay(2000);
   Serial.println("\nWiFi connected");
