@@ -8,6 +8,9 @@
 #define X0 25
 #define Y0 17
 #define Y1 16
+#define Y2 4
+#define Y3 2
+#define Y4 15
 String wifiWork, passWork, wifiOTA, passOTA, ipServer;
 
 const char* ssid = "Linh Anh";
@@ -24,9 +27,6 @@ WebServer server(5000);
 LiquidCrystal lcd(5, 18, 19, 21, 22, 23);
 
 int statusCell[40];
-
-// Chân điều khiển tổng trạng thái
-const int pinControl = 17;
 
 String generateHTML() {
   String html = "<!DOCTYPE html><html><head><meta charset='UTF-8'>";
@@ -102,9 +102,13 @@ void updateControlPin() {
     }
   }
   if (anyActive) {
-    digitalWrite(pinControl, HIGH);
+    digitalWrite(Y0, HIGH);
+    digitalWrite(Y1, HIGH);
+    digitalWrite(Y2, HIGH);
   } else {
-    digitalWrite(pinControl, LOW);
+    digitalWrite(Y0, LOW);
+    digitalWrite(Y1, LOW);
+    digitalWrite(Y2, LOW);
   }
 }
 
@@ -172,9 +176,12 @@ void setup() {
   lcd.begin(20, 4);
   lcd.clear();
   pinMode(X0, INPUT);
-  pinMode(pinControl, OUTPUT);
-  digitalWrite(pinControl, LOW);
-
+  pinMode(Y0, OUTPUT);
+  pinMode(Y1, OUTPUT);
+  pinMode(Y2, OUTPUT);
+  digitalWrite(Y0, LOW);
+  digitalWrite(Y1, LOW);
+  digitalWrite(Y2, LOW);
   EEPROM.begin(EEPROM_SIZE);
 
   // Đọc cấu hình đã lưu
@@ -248,7 +255,9 @@ void setup() {
     lcd.setCursor(0, 1);
     lcd.print("Pass:"+ String(password));
   }
+  delay(2000);
   Serial.println("\nWiFi connected");
+  local_IP = WiFi.localIP();
 
   server.on("/", handleRoot);
   server.on("/update", HTTP_POST, handleUpdate);
