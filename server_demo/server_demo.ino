@@ -4,6 +4,7 @@
 #include <LiquidCrystal.h>
 #include <EEPROM.h>
 #include <ota_update.h>
+#define SETTING_DEFAULT "SERVER-*-CKA 02-*-cka12345-*-ESP32 OTA-*-12345678-*-192.168.1.254:5000-*-END"
 #define EEPROM_SIZE 512
 #define X0 25
 #define Y0 17
@@ -93,7 +94,8 @@ void updateLCD() {
   }
 }
 
-void updateControlPin() {
+void updateControlPin() 
+{
   bool anyActive = false;
   for (int i = 0; i < 40; i++) {
     if (statusCell[i] == 1) {
@@ -254,6 +256,11 @@ void setup() {
     lcd.print("Wifi:"+ String(wifiWork));
     lcd.setCursor(0, 1);
     lcd.print("Pass:"+ String(passWork));
+    if (Serial.available()) {
+    String input = Serial.readStringUntil('\n');
+    input.trim();
+    parseSerialConfig(input);
+  }
   }
   delay(2000);
   Serial.println("\nWiFi connected");

@@ -228,12 +228,15 @@ void loop() {
   // STORE
   if (valSTORE != confirmedSTORE) {
     if (startRetrySTORE == 0) startRetrySTORE = millis();
-    if (millis() - startRetrySTORE <= 5000) {
+    if (millis() - startRetrySTORE <= 5000) 
+    {
       if (sendUpdate(serverSTORE.c_str(), clientID, valSTORE)) {
         confirmedSTORE = valSTORE;
         startRetrySTORE = 0;
       }
-    } else {
+    } 
+    else
+    {
       Serial.println("STORE timeout sau 5s");
       startRetrySTORE = 0;
     }
