@@ -1,4 +1,4 @@
-#define FW_VERSION "26.8.7.9.6"
+#define FW_VERSION "26.8.20.8.24"
 #define DEFAULT_WIFI_WORK   "CKA 02"
 #define DEFAULT_PASS_WORK   "cka12345"
 #define DEFAULT_WIFI_OTA    "ESP32"

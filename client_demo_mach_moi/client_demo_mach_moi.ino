@@ -15,9 +15,10 @@ String serverPE, serverQC, serverSTORE;
 #define pinQC 33
 #define pinSTORE 32
 
-#define DEN_PE 17
-#define DEN_QC 16
-#define DEN_STORE 4
+// #define DEN_PE 17
+// #define DEN_QC 16
+// #define DEN_STORE 4
+#define COI 17
 #define DEN_DO 2
 #define DEN_VANG 15
 #define DEN_XANH 13
@@ -132,12 +133,10 @@ void setup() {
   pinMode(pinPE, INPUT_PULLUP);
   pinMode(pinQC, INPUT_PULLUP);
   pinMode(pinSTORE, INPUT_PULLUP);
-
-  pinMode(DEN_PE, OUTPUT);
-  pinMode(DEN_QC, OUTPUT);
-  pinMode(DEN_STORE, OUTPUT);
-
+  pinMode(DEN_DO, OUTPUT);
+  pinMode(DEN_VANG, OUTPUT);
   pinMode(DEN_XANH, OUTPUT);
+  pinMode(COI, OUTPUT);
   // Đọc cấu hình từ EEPROM
   String saved = readFromEEPROM();
   if (saved.length() == 0) {
@@ -219,10 +218,12 @@ void loop() {
   if ((digitalRead(pinPE) == LOW) || (digitalRead(pinQC) == LOW))
   {
     digitalWrite(DEN_DO, HIGH);
+    digitalWrite(COI, HIGH);
   }
   else
   {
     digitalWrite(DEN_DO, LOW);
+    digitalWrite(COI, LOW);
   }
 
   if (digitalRead(pinSTORE) == LOW)
@@ -235,33 +236,33 @@ void loop() {
   }
 
 
-  if (digitalRead(pinPE) == LOW)
-  {
-    digitalWrite(DEN_PE, HIGH);
+  // if (digitalRead(pinPE) == LOW)
+  // {
+  //   digitalWrite(DEN_PE, HIGH);
 
-  }
-  else
-  {
-    digitalWrite(DEN_PE, LOW);
-  }
+  // }
+  // else
+  // {
+  //   digitalWrite(DEN_PE, LOW);
+  // }
   
-  if (digitalRead(pinQC) == LOW)
-  {
-    digitalWrite(DEN_QC, HIGH);
-  }
-  else
-  {
-    digitalWrite(DEN_QC, LOW);
-  }
+  // if (digitalRead(pinQC) == LOW)
+  // {
+  //   digitalWrite(DEN_QC, HIGH);
+  // }
+  // else
+  // {
+  //   digitalWrite(DEN_QC, LOW);
+  // }
 
-  if (digitalRead(pinSTORE) == LOW)
-  {
-    digitalWrite(DEN_STORE, HIGH);
-  }
-  else
-  {
-    digitalWrite(DEN_STORE, LOW);
-  }
+  // if (digitalRead(pinSTORE) == LOW)
+  // {
+  //   digitalWrite(DEN_STORE, HIGH);
+  // }
+  // else
+  // {
+  //   digitalWrite(DEN_STORE, LOW);
+  // }
   // PE
   if (valPE != confirmedPE) {
     if (startRetryPE == 0) startRetryPE = millis();
